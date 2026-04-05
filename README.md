@@ -1,6 +1,6 @@
-# Authentication App - MVC Architecture
+# Authentication App - Agentic AI Focused MVC Architecture
 
-A modern authentication system built with React, TypeScript, Tailwind CSS, and Express.js featuring login, signup, forgot password with OTP verification, and clean MVC architecture.
+A modern authentication system built with React, TypeScript, Tailwind CSS, and Express.js. This project emphasizes an agentic AI-inspired design: goal-directed flows, intelligent user guidance, and modular architecture that supports future AI-driven improvements.
 
 ## Project Structure
 
@@ -21,6 +21,8 @@ A modern authentication system built with React, TypeScript, Tailwind CSS, and E
 │   │   ├── lib/          # Utility functions
 │   │   └── App.tsx       # Main app component
 │   └── package.json      # Frontend dependencies
+├── model/                 # Python model API for code analysis or AI integration
+│   └── api.py             # FastAPI service for AI/code tooling
 └── README.md
 ```
 
@@ -68,7 +70,23 @@ Start the frontend:
 npm run dev
 ```
 
-### 3. Email Configuration
+### 3. Model Folder Setup
+
+The `model/` folder contains a Python FastAPI service that can be used for AI or code-analysis integration.
+
+Install dependencies and run the service:
+```bash
+cd model
+python -m pip install fastapi uvicorn requests
+uvicorn api:app --reload --host 127.0.0.1 --port 8000
+```
+
+The model API will be available at:
+- http://127.0.0.1:8000/docs
+
+> If you do not use the model API, this folder is optional for the core auth app.
+
+### 4. Email Configuration
 
 For Gmail:
 1. Enable 2-factor authentication
@@ -83,6 +101,14 @@ For Gmail:
 - `POST /api/send-otp` - Send OTP for password reset
 - `POST /api/verify-otp` - Verify OTP
 - `POST /api/reset-password` - Reset password
+
+## Agentic AI Focus
+
+This project is designed with agentic AI principles in mind:
+- Goal-directed UX flows: authentication and recovery processes are structured to guide users step-by-step.
+- Modular logic: backend controllers and frontend pages are separated so intelligent automation and decision-making can be added later.
+- Clear feedback: responses and UI states support future AI agents that can suggest actions or diagnose issues.
+- Extendable architecture: the MVC structure makes it easy to integrate AI-powered enhancements such as contextual help, adaptive prompts, or automated security checks.
 
 ## MVC Architecture
 
